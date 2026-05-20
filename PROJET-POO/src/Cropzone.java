@@ -1,25 +1,44 @@
-import java.util.* ;
+import java.util.ArrayList;
+import java.util.List;
+
 public class Cropzone extends ZONE {
     private List<Crop> Crops;
-    private float rendementculture;
-
-    public Cropzone (String code,String name){
-        super(code,name);
+    public Cropzone(String code, String name) {
+        super(code, name);
         this.Crops = new ArrayList<>();
-        this.rendementculture = 0;
     }
-public void addcrop (Crop crop){
+
+    public void addcrop(Crop crop) {
         Crops.add(crop);
-}
-public void removecrop (Crop crop){
+    }
+
+    public void removecrop(Crop crop) {
         Crops.remove(crop);
-}
+    }
+
+    public void enregistrerProduction(ProductionRecord record) {
+        historiqueProduction.add(record);
+    }
+    public String genererRapport() {
+        StringBuilder rapport = new StringBuilder();
+        rapport.append("=== Rapport Zone Culture : ").append(getCode()).append(" - ").append(getName()).append(" ===\n");
+        rapport.append("Statut : ").append(getStatus()).append("\n");
+        rapport.append("Nombre de cultures : ").append(Crops.size()).append("\n");
+        for (Crop crop : Crops) {
+            rapport.append("  - ").append(crop.getTypeculture())
+                    .append(" | Stade : ").append(crop.getStade())
+                    .append(" | Plantation : ").append(crop.getDateplantation())
+                    .append(" | Récolte prévue : ").append(crop.getDateprevu())
+                    .append("\n");
+        }
+        return rapport.toString();
+    }
 
     public List<Crop> getCrops() {
         return Crops;
     }
 
-    public float getRendementculture() {
-        return rendementculture;
+    public List<ProductionRecord> getHistoriqueProduction() {
+        return historiqueProduction;
     }
 }

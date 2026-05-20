@@ -12,8 +12,8 @@ public class LimitesGeographiques {
     }
 
 
-    public boolean contient(double latitude, double longitude) {
-        return latitude >= xmin && latitude <= xmax && longitude >= ymin && longitude <= ymax;
+    public boolean contient(double x, double y) {
+        return x >= xmin && x <= xmax && y >= ymin && y <= ymax;
     }
 
     public double getLatitudeMin() {
